@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Brand Rank · Built for Google. Understood by AI.</title>
+  <!-- Google Fonts + Tailwind + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google OAuth Client (optional sign-in method inside modal) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at 10% 20%, rgba(30, 27, 75, 0.95), #0B0A1A);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      border-radius: 2rem;
+    }
+    .glass-panel {
+      background: rgba(15, 15, 35, 0.55);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+    .pulse-on-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pulse-on-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.5);
+    }
+    .comparison-table td {
+      padding: 1rem 0.5rem;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    }
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(20px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.6s ease-out forwards;
+    }
+    .hero-image-bg {
+      background-image: url('https://images.unsplash.com/photo-1551434678-e076c2236a9a?q=80&w=2070&auto=format');
+      background-size: cover;
+      background-position: center 30%;
+      position: relative;
+    }
+    .hero-image-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(30,27,75,0.85) 0%, rgba(15,10,40,0.92) 100%);
+      border-radius: inherit;
+    }
+    /* Modal styles */
+    .modal-overlay {
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.3s ease;
+    }
+    .modal-hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="text-gray-200 antialiased">
+
+  <!-- navbar glass -->
+  <nav class="glass-panel fixed top-4 left-1/2 transform -translate-x-1/2 w-[90%] max-w-6xl z-50 rounded-2xl px-6 py-3 flex justify-between items-center backdrop-blur-md shadow-lg">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center"><i class="fas fa-chart-line text-white text-sm"></i></div>
+      <span class="font-bold text-xl tracking-tight">Brand<span class="text-violet-400">Rank</span></span>
+    </div>
+    <div class="hidden md:flex gap-6 text-sm font-medium">
+      <a href="#" class="hover:text-violet-300 transition">Features</a>
+      <a href="#" class="hover:text-violet-300 transition">Humaniser</a>
+      <a href="#" class="hover:text-violet-300 transition">Pricing</a>
+      <a href="#" class="hover:text-violet-300 transition">API</a>
+    </div>
+    <div class="flex gap-3">
+      <button id="navFreeTrialBtn" class="bg-violet-600 hover:bg-violet-500 px-5 py-2 rounded-full text-sm font-semibold shadow-lg transition"><i class="fas fa-gem mr-1"></i> Start free trial</button>
+    </div>
+  </nav>
+
+  <main class="pt-28 px-5 max-w-7xl mx-auto relative">
+    
+    <!-- Hero Section with Beautiful Image Background -->
+    <section class="relative mb-24 rounded-3xl overflow-hidden shadow-2xl hero-image-bg min-h-[550px] flex items-center">
+      <div class="relative z-10 px-6 md:px-12 py-16 md:py-20 text-center max-w-4xl mx-auto animate-fade-up">
+        <div class="inline-block glass-card px-5 py-1.5 rounded-full text-violet-300 text-sm mb-6 backdrop-blur-sm"><i class="fas fa-robot mr-1"></i> <span class="font-medium">GEO + SEO native · No robotic tone</span></div>
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-white via-violet-200 to-violet-400 bg-clip-text text-transparent">Quality Content That Ranks on Google <span class="text-violet-400">and</span> Feeds ChatGPT</h1>
+        <p class="text-gray-200 text-lg md:text-xl max-w-2xl mx-auto mt-6 drop-shadow-md">Our specialised AI agents work 24/7, so you can focus on your product. Human-verified, AI-detector proof, and LLM-optimised for the modern search landscape.</p>
+        
+        <!-- simple lead capture + trial CTA -->
+        <div class="mt-10 flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+          <input type="email" id="heroEmail" placeholder="Your best email" class="flex-1 bg-white/10 border border-violet-400/40 rounded-full px-5 py-3 text-white placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-violet-500 backdrop-blur-sm">
+          <input type="url" id="heroUrl" placeholder="https://yourdomain.com" class="flex-1 bg-white/10 border border-violet-400/40 rounded-full px-5 py-3 text-white placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-violet-500 backdrop-blur-sm">
+          <button id="heroGetAnalysisBtn" class="bg-violet-600 hover:bg-violet-500 px-6 py-3 rounded-full font-semibold shadow-xl transition-all flex items-center justify-center gap-2"><i class="fas fa-magic"></i> Get Free Analysis</button>
+        </div>
+        <p class="text-gray-300 text-sm mt-4">No credit card · Free SEO/GEO report + 1,500-word humanised sample</p>
+        <div class="mt-6">
+          <button id="heroFreeTrialBtn" class="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 px-8 py-3 rounded-full font-bold shadow-xl transition-all text-white inline-flex items-center gap-2"><i class="fas fa-calendar-alt"></i> Start 14-day free trial →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Human vs Robot Comparison Table -->
+    <section class="mb-32 glass-card p-6 md:p-10 max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-8">Human vs. Robot: <span class="text-violet-300">the content divide</span></h2>
+      <div class="overflow-x-auto">
+        <table class="comparison-table w-full text-left">
+          <thead class="text-gray-300 border-b border-violet-500/30">
+            <tr><th class="py-4">Feature</th><th class="py-4">Generic ChatGPT Output</th><th class="py-4">Brand Rank AI Engine</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-medium">AI Detection (ZeroGPT)</td><td><i class="fas fa-times-circle text-red-500 mr-2"></i> High risk (78% AI)</td><td><i class="fas fa-check-circle text-green-500 mr-2"></i> 7% AI – "Mostly Human"</td></tr>
+            <tr><td class="font-medium">Visuals & Data Viz</td><td><i class="fas fa-times-circle text-red-500 mr-2"></i> None / generic</td><td><i class="fas fa-check-circle text-green-500 mr-2"></i> Smart charts & tables</td></tr>
+            <tr><td class="font-medium">Workflow automation</td><td><i class="fas fa-times-circle text-red-500 mr-2"></i> Manual copy-paste</td><td><i class="fas fa-check-circle text-green-500 mr-2"></i> Auto-publish (WP/Webflow/Shopify)</td></tr>
+            <tr><td class="font-medium">GEO ready (LLM ranking)</td><td><i class="fas fa-times-circle text-red-500 mr-2"></i> Not optimised</td><td><i class="fas fa-check-circle text-green-500 mr-2"></i> Citation badges + schema</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AI Detection Visualizer -->
+    <section class="mb-32">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="glass-panel p-6 rounded-2xl border-l-4 border-red-500/60">
+          <div class="flex justify-between items-center"><span class="font-bold text-red-300"><i class="fas fa-robot mr-2"></i>Before Optimisation</span><span class="bg-red-900/40 px-3 py-1 rounded-full text-sm">AI Score: 94%</span></div>
+          <div class="w-full bg-gray-800 h-3 rounded-full mt-3"><div class="w-[94%] bg-red-500 h-3 rounded-full"></div></div>
+          <p class="mt-4 text-sm text-gray-300">Raw GPT-5 / Claude output – repetitive phrasing, low perplexity, easily flagged.</p>
+        </div>
+        <div class="glass-panel p-6 rounded-2xl border-l-4 border-mint-500" style="border-left-color: #10B981;">
+          <div class="flex justify-between items-center"><span class="font-bold text-green-300"><i class="fas fa-user-check mr-2"></i>After Optimisation (Brand Rank)</span><span class="bg-green-900/40 px-3 py-1 rounded-full text-sm">7% AI – Mostly Human</span></div>
+          <div class="w-full bg-gray-800 h-3 rounded-full mt-3"><div class="w-[7%] bg-green-500 h-3 rounded-full"></div></div>
+          <p class="mt-4 text-sm text-gray-300">Natural flow, varied sentence structures, storytelling + internal linking. Undetectable.</p>
+        </div>
+      </div>
+      <div class="mt-8 bg-indigo-950/40 rounded-2xl p-5 max-w-3xl mx-auto">
+        <h3 class="text-center font-semibold text-violet-200 mb-3">Benchmark: Brand Rank vs. Raw LLMs</h3>
+        <div class="grid grid-cols-3 gap-4 text-center text-sm">
+          <div><span class="text-gray-400">Model</span><br><span class="font-bold">Raw GPT-4o</span></div><div><span class="text-gray-400">ZeroGPT AI %</span><br><span class="text-red-400">86%</span></div><div><span class="text-gray-400">LLM citation</span><br><span class="text-red-400">Low</span></div>
+          <div><span class="text-gray-400">Raw Claude 3.5</span></div><div><span class="text-red-400">79%</span></div><div><span class="text-red-400">Medium</span></div>
+          <div><span class="text-violet-300 font-bold">Brand Rank</span></div><div><span class="text-green-400 font-bold">7-12%</span></div><div><span class="text-green-400">High (GEO)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CMS Integration -->
+    <section class="mb-32 text-center">
+      <h2 class="text-3xl font-bold mb-4">Plug & play with your stack</h2>
+      <p class="text-gray-300 mb-10">Sync in 1-click · WordPress, Webflow, Shopify, Ghost + headless API</p>
+      <div class="flex flex-wrap justify-center gap-8 items-center">
+        <div class="bg-white/5 backdrop-blur-sm px-6 py-3 rounded-xl"><i class="fab fa-wordpress text-3xl text-blue-400"></i><span class="ml-2 font-medium">WordPress</span></div>
+        <div class="bg-white/5 backdrop-blur-sm px-6 py-3 rounded-xl"><i class="fab fa-webflow text-3xl text-purple-300"></i><span class="ml-2 font-medium">Webflow</span></div>
+        <div class="bg-white/5 backdrop-blur-sm px-6 py-3 rounded-xl"><i class="fab fa-shopify text-3xl text-green-400"></i><span class="ml-2 font-medium">Shopify</span></div>
+        <div class="bg-white/5 backdrop-blur-sm px-6 py-3 rounded-xl"><i class="fas fa-ghost text-3xl text-gray-300"></i><span class="ml-2 font-medium">Ghost</span></div>
+        <div class="bg-white/5 backdrop-blur-sm px-6 py-3 rounded-xl"><i class="fas fa-code text-3xl text-violet-300"></i><span class="ml-2 font-medium">REST API</span></div>
+      </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section class="mb-32">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold">Simple, transparent pricing</h2>
+        <p class="text-gray-300">EU AI Act ready · Billed in GBP (£) · Cancel anytime</p>
+      </div>
+      <div class="flex flex-col md:flex-row gap-8 justify-center max-w-5xl mx-auto">
+        <div class="glass-card p-8 w-full md:w-1/2 rounded-2xl pulse-on-hover">
+          <div class="text-violet-300 text-sm font-semibold">AUTOMATED</div>
+          <div class="text-4xl font-bold mt-2">£15.99<span class="text-base font-normal text-gray-300">/month</span></div>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li><i class="fas fa-check text-green-500 w-5"></i> Up to 30 AI articles / month (4k words)</li>
+            <li><i class="fas fa-check text-green-500 w-5"></i> AI Humaniser engine (ZeroGPT ≤15%)</li>
+            <li><i class="fas fa-check text-green-500 w-5"></i> GEO + LLM citation optimisation</li>
+            <li><i class="fas fa-check text-green-500 w-5"></i> Auto-publish to CMS</li>
+          </ul>
+          <button class="w-full mt-8 bg-violet-700/60 hover:bg-violet-600 py-3 rounded-xl font-semibold transition trial-starter-btn">Start 14-day trial</button>
+        </div>
+        <div class="glass-card p-8 w-full md:w-1/2 rounded-2xl border-t-4 border-violet-500 shadow-2xl relative pulse-on-hover">
+          <div class="absolute -top-3 right-6 bg-violet-500 text-xs px-3 py-1 rounded-full font-bold">🔥 Most popular</div>
+          <div class="text-violet-300 text-sm font-semibold">HUMAN EDITOR REVIEW</div>
+          <div class="text-4xl font-bold mt-2">£79.99<span class="text-base font-normal text-gray-300">/month</span></div>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li><i class="fas fa-check text-green-500 w-5"></i> Everything in Starter +</li>
+            <li><i class="fas fa-user-check text-green-500 w-5"></i> <strong>Human editor polish</strong> (EU AI Act ready)</li>
+            <li><i class="fas fa-check text-green-500 w-5"></i> Guaranteed 0-5% AI score</li>
+            <li><i class="fas fa-check text-green-500 w-5"></i> Priority LLM schema + Slack support</li>
+          </ul>
+          <button class="w-full mt-8 bg-violet-600 hover:bg-violet-500 py-3 rounded-xl font-semibold shadow-xl transition trial-pro-btn">Start 14-day trial</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TL;DR & Citation badges -->
+    <section class="max-w-4xl mx-auto mb-24">
+      <div class="glass-panel rounded-2xl p-6 flex flex-col md:flex-row gap-6 items-start">
+        <div class="bg-indigo-800/40 rounded-2xl p-4 w-full md:w-1/2">
+          <div class="flex items-center gap-2 text-yellow-300"><i class="fas fa-grip-lines"></i><span class="font-bold">TL;DR Summary Box</span></div>
+          <p class="text-sm text-gray-200 mt-2">Humanised AI content increases LLM visibility by 217% (internal benchmark). Strategy: storytelling + factual citations = passes ZeroGPT.</p>
+        </div>
+        <div class="flex flex-wrap gap-3 items-center">
+          <div class="bg-black/40 rounded-full px-4 py-2 text-xs border border-violet-400/50"><i class="fas fa-book-open mr-1 text-violet-400"></i> Citation Source · Optimised for LLM ingestion</div>
+          <div class="bg-black/40 rounded-full px-4 py-2 text-xs"><i class="fas fa-database mr-1 text-green-400"></i> GEO-ready: ChatGPT snippet rank</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-violet-800/30 py-8 text-center text-gray-400 text-sm">
+      <p>© 2025 Brand Rank — Built for Google. Understood by AI. | Secure payments via Stripe (GBP)</p>
+    </footer>
+  </main>
+
+  <!-- Signup / Free Trial Modal (Google OAuth inside + email/password) -->
+  <div id="trialModal" class="fixed inset-0 z-50 flex items-center justify-center modal-hidden transition-all modal-overlay">
+    <div class="glass-card p-6 md:p-8 w-full max-w-md mx-4 transform transition-all shadow-2xl border border-violet-400/40">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-2xl font-bold bg-gradient-to-r from-white to-violet-300 bg-clip-text text-transparent">Start your 14-day free trial</h3>
+        <button id="closeModalBtn" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+      </div>
+      <p class="text-gray-300 text-sm mb-5">No credit card required. Full access to AI Humaniser + GEO engine.</p>
+      
+      <form id="signupForm">
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-300 mb-1">Full name</label>
+          <input type="text" id="signupName" required class="w-full bg-white/10 border border-violet-400/30 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-300 mb-1">Email address</label>
+          <input type="email" id="signupEmail" required class="w-full bg-white/10 border border-violet-400/30 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
+        </div>
+        <div class="mb-5">
+          <label class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+          <input type="password" id="signupPassword" required minlength="8" class="w-full bg-white/10 border border-violet-400/30 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-violet-500">
+          <p class="text-xs text-gray-400 mt-1">Minimum 8 characters</p>
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 py-3 rounded-xl font-bold shadow-lg transition flex items-center justify-center gap-2"><i class="fas fa-gem"></i> Start free trial →</button>
+      </form>
+      
+      <div class="relative my-6">
+        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-violet-500/30"></div></div>
+        <div class="relative flex justify-center text-xs"><span class="bg-indigo-950 px-3 text-gray-400">Or continue with</span></div>
+      </div>
+      
+      <!-- Google Sign-In Button (optional but present for convenience) -->
+      <div id="googleSignupBtn" class="flex justify-center"></div>
+      <p class="text-xs text-center text-gray-400 mt-5">By signing up you agree to our Terms and Privacy Policy. 14-day trial, no auto-charge until you upgrade.</p>
+    </div>
+  </div>
+
+  <script>
+    // DOM elements
+    const modal = document.getElementById('trialModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const navTrialBtn = document.getElementById('navFreeTrialBtn');
+    const heroTrialBtn = document.getElementById('heroFreeTrialBtn');
+    const trialStarterBtns = document.querySelectorAll('.trial-starter-btn');
+    const trialProBtns = document.querySelectorAll('.trial-pro-btn');
+    const signupForm = document.getElementById('signupForm');
+
+    // Open modal helper
+    function openModal() {
+      modal.classList.remove('modal-hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.add('modal-hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Event listeners for all trial buttons
+    navTrialBtn?.addEventListener('click', openModal);
+    heroTrialBtn?.addEventListener('click', openModal);
+    trialStarterBtns.forEach(btn => btn.addEventListener('click', openModal));
+    trialProBtns.forEach(btn => btn.addEventListener('click', openModal));
+    closeModalBtn?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+    // Handle email/password signup (free trial creation)
+    signupForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+      
+      if (!name || !email || !password) {
+        alert('Please fill in all fields');
+        return;
+      }
+      
+      // Simulate backend account creation + free trial assignment
+      console.log('Signup payload:', { name, email, password, trialDays: 14, planAccess: 'starter_pro_features_trial' });
+      
+      // In production: POST to /api/auth/signup with { name, email, password, trial: true }
+      // Then auto-login and redirect to dashboard
+      alert(`🎉 Welcome ${name}! Your 14-day free trial has been activated.\n\nWe've sent a confirmation to ${email}. Start creating humanised content that ranks.`);
+      closeModal();
+      // Optional: redirect to dashboard (mock)
+      // window.location.href = '/dashboard';
+    });
+
+    // Google Sign-In for trial (initialise)
+    function handleGoogleSignup(response) {
+      const payload = JSON.parse(atob(response.credential.split('.')[1]));
+      console.log('Google user:', payload);
+      alert(`✨ Welcome ${payload.name}! Your 14-day free trial is ready. Check your email (${payload.email}) for dashboard access.`);
+      closeModal();
+      // In production: send Google token to backend, create trial account, set session.
+    }
+
+    // Initialise Google button inside modal
+    google.accounts.id.initialize({
+      client_id: '1080625693234-7alnd2p3dvs1v31kllq4qjvldi9m9hcg.apps.googleusercontent.com',
+      callback: handleGoogleSignup,
+      auto_select: false
+    });
+    google.accounts.id.renderButton(
+      document.getElementById("googleSignupBtn"),
+      { theme: "outline", size: "large", text: "signup_with", shape: "pill", width: "100%" }
+    );
+
+    // Free analysis (lead magnet)
+    document.getElementById('heroGetAnalysisBtn')?.addEventListener('click', () => {
+      const email = document.getElementById('heroEmail').value;
+      const url = document.getElementById('heroUrl').value || 'your website';
+      if (!email) {
+        alert('Please enter your email to receive the free analysis.');
+        return;
+      }
+      alert(`📊 Thanks! We'll send your free humanised article + GEO report to ${email} (analysing ${url}). Our AI agents are on it.`);
+      // Here you'd call backend: /api/free-analysis
+    });
+
+    // Backend logic outline (monetization ready)
+    console.log('Brand Rank live · Free trial flow active · Stripe GBP ready');
+  </script>
+</body>
+</html>
