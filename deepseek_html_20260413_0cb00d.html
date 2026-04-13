@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Rank Healthcare · Book Doctor Appointment</title>
+    <meta name="description" content="Book GP and specialist appointments online. Secure payments, instant confirmation, and 24/7 availability.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: linear-gradient(135deg, #0F0C29 0%, #1E1B4B 50%, #2D2A5A 100%); min-height: 100vh; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 1.5rem; }
+        .glass-panel { background: rgba(15, 15, 35, 0.55); backdrop-filter: blur(16px); border: 1px solid rgba(139, 92, 246, 0.3); }
+        .btn-primary { background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%); transition: all 0.2s ease; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.4); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 0.5s ease-out forwards; }
+        .toast { position: fixed; bottom: 20px; right: 20px; z-index: 1000; animation: fadeIn 0.3s ease; }
+    </style>
+</head>
+<body class="text-gray-200">
+    <nav class="glass-panel fixed top-4 left-1/2 transform -translate-x-1/2 w-[90%] max-w-6xl z-50 rounded-2xl px-6 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center"><i class="fas fa-stethoscope text-white"></i></div>
+            <span class="font-bold text-xl">Brand<span class="text-violet-400">Rank</span></span>
+            <span class="ml-2 text-xs bg-green-600/30 px-2 py-0.5 rounded-full">Healthcare</span>
+        </div>
+        <div class="hidden md:flex gap-6 text-sm">
+            <a href="#" class="hover:text-violet-300">Home</a>
+            <a href="#services" class="hover:text-violet-300">Services</a>
+            <a href="#pricing" class="hover:text-violet-300">Pricing</a>
+            <a href="#" class="hover:text-violet-300">Contact</a>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="openBookingModal()" class="btn-primary px-5 py-2 rounded-full text-sm font-semibold"><i class="fas fa-calendar-check mr-1"></i>Book Now</button>
+        </div>
+    </nav>
+
+    <main class="pt-28 px-5 max-w-7xl mx-auto">
+        <!-- Hero -->
+        <section class="text-center mb-16 animate-fade">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight">Healthcare<span class="gradient-text bg-gradient-to-r from-violet-400 to-indigo-400 bg-clip-text text-transparent"> Appointments</span><br>Booked in Seconds</h1>
+            <p class="text-gray-300 text-lg max-w-2xl mx-auto mt-4">Connect with UK-licensed GPs and specialists. Same-day appointments available. Secure payments with Stripe.</p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <button onclick="openBookingModal()" class="btn-primary px-8 py-4 rounded-xl font-semibold text-lg"><i class="fas fa-calendar-alt mr-2"></i>Book Appointment</button>
+                <button class="glass-card px-8 py-4 rounded-xl font-semibold text-lg border border-violet-500/50 hover:bg-white/5"><i class="fas fa-phone mr-2"></i>020 7946 0123</button>
+            </div>
+            <div class="flex justify-center gap-6 mt-8 text-sm text-gray-400">
+                <span><i class="fas fa-check-circle text-green-500 mr-1"></i>NHS Compliant</span>
+                <span><i class="fas fa-lock text-violet-400 mr-1"></i>Secure Payments</span>
+                <span><i class="fas fa-clock text-violet-400 mr-1"></i>24/7 Booking</span>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Our Services</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 text-center hover:scale-105 transition">
+                    <i class="fas fa-user-md text-5xl text-violet-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">GP Consultation</h3>
+                    <p class="text-gray-400">30-min online or in-person with UK GP</p>
+                    <p class="text-2xl font-bold mt-3">£49</p>
+                    <button onclick="selectService('GP Consultation', 49)" class="btn-primary w-full mt-4 py-2 rounded-lg">Book</button>
+                </div>
+                <div class="glass-card p-6 text-center hover:scale-105 transition border border-violet-500 relative">
+                    <div class="absolute -top-3 right-6 bg-violet-600 text-xs px-3 py-1 rounded-full">Popular</div>
+                    <i class="fas fa-heartbeat text-5xl text-violet-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Specialist</h3>
+                    <p class="text-gray-400">Cardiology, Dermatology, Neurology</p>
+                    <p class="text-2xl font-bold mt-3">£89</p>
+                    <button onclick="selectService('Specialist Consultation', 89)" class="btn-primary w-full mt-4 py-2 rounded-lg">Book</button>
+                </div>
+                <div class="glass-card p-6 text-center hover:scale-105 transition">
+                    <i class="fas fa-calendar-week text-5xl text-violet-400 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Health Plan</h3>
+                    <p class="text-gray-400">Unlimited GP access + prescriptions</p>
+                    <p class="text-2xl font-bold mt-3">£29.99<span class="text-sm">/mo</span></p>
+                    <button onclick="selectService('Monthly Health Plan', 29.99, true)" class="btn-primary w-full mt-4 py-2 rounded-lg">Subscribe</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing" class="mb-16">
+            <div class="glass-card p-8 text-center">
+                <h2 class="text-2xl font-bold mb-4">Simple, Transparent Pricing</h2>
+                <div class="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                    <div class="border border-violet-500/30 rounded-xl p-4">
+                        <p class="font-bold">Pay as you go</p>
+                        <p class="text-3xl font-bold text-violet-400">£49</p>
+                        <p class="text-sm text-gray-400">per consultation</p>
+                        <button onclick="openBookingModal()" class="btn-primary w-full mt-3 py-2 rounded-lg text-sm">Book Now</button>
+                    </div>
+                    <div class="border border-violet-500 rounded-xl p-4 bg-violet-600/10">
+                        <p class="font-bold">Monthly Plan</p>
+                        <p class="text-3xl font-bold text-violet-400">£29.99</p>
+                        <p class="text-sm text-gray-400">per month</p>
+                        <button onclick="selectService('Monthly Health Plan', 29.99, true)" class="btn-primary w-full mt-3 py-2 rounded-lg text-sm">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Badges -->
+        <section class="text-center pb-16">
+            <div class="flex flex-wrap justify-center gap-8 items-center opacity-70">
+                <i class="fab fa-cc-visa text-4xl"></i>
+                <i class="fab fa-cc-mastercard text-4xl"></i>
+                <i class="fab fa-cc-apple-pay text-4xl"></i>
+                <i class="fab fa-cc-amex text-4xl"></i>
+                <span class="text-sm"><i class="fas fa-shield-alt text-green-500"></i> PCI Compliant</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center" onclick="if(event.target===this) closeBookingModal()">
+        <div class="glass-card p-8 max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold gradient-text">Book Appointment</h2>
+                <button onclick="closeBookingModal()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <div class="mb-3"><label class="block text-sm mb-1">Full Name *</label><input type="text" id="fullName" required class="w-full bg-white/10 border border-violet-400/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-violet-500"></div>
+                <div class="mb-3"><label class="block text-sm mb-1">Email *</label><input type="email" id="email" required class="w-full bg-white/10 border border-violet-400/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-violet-500"></div>
+                <div class="mb-3"><label class="block text-sm mb-1">Phone</label><input type="tel" id="phone" class="w-full bg-white/10 border border-violet-400/30 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-violet-500"></div>
+                <div class="mb-3"><label class="block text-sm mb-1">Service *</label><select id="service" required class="w-full bg-white/10 border border-violet-400/30 rounded-xl px-4 py-3 focus:outline-none">
+                    <option value="GP Consultation,49">GP Consultation - £49</option>
+                    <option value="Specialist Consultation,89">Specialist Consultation - £89</option>
+                    <option value="Monthly Health Plan,29.99">Monthly Health Plan - £29.99/month</option>
+                </select></div>
+                <div class="mb-3"><label class="block text-sm mb-1">Preferred Date *</label><input type="date" id="date" required min="<?= date('Y-m-d') ?>" class="w-full bg-white/10 border border-violet-400/30 rounded-xl px-4 py-3 focus:outline-none"></div>
+                <div class="mb-3"><label class="block text-sm mb-1">Preferred Time *</label><select id="time" required class="w-full bg-white/10 border border-violet-400/30 rounded-xl px-4 py-3 focus:outline-none">
+                    <option>09:00</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option>
+                </select></div>
+                <div class="mb-4"><label class="block text-sm mb-1">Notes</label><textarea id="notes" rows="2" class="w-full bg-white/10 border border-violet-400/30 rounded-xl px-4 py-3 focus:outline-none"></textarea></div>
+                <div class="mb-4"><label class="flex items-center gap-2"><input type="checkbox" id="terms" required> <span class="text-xs">I agree to the <a href="#" class="text-violet-400">Terms</a> and <a href="#" class="text-violet-400">Privacy Policy</a></span></label></div>
+                <button type="submit" class="btn-primary w-full py-3 rounded-xl font-semibold"><i class="fas fa-credit-card mr-2"></i>Pay & Confirm</button>
+            </form>
+            <p class="text-center text-xs text-gray-400 mt-4">Secure payments powered by Stripe</p>
+        </div>
+    </div>
+
+    <footer class="border-t border-violet-800/30 py-8 text-center text-gray-400 text-sm">
+        <p>© 2025 Brand Rank Healthcare — Trusted UK Healthcare Platform</p>
+        <p class="text-xs mt-2"><a href="#" class="hover:text-violet-400">Privacy</a> · <a href="#" class="hover:text-violet-400">Terms</a> · <a href="#" class="hover:text-violet-400">Complaints</a></p>
+    </footer>
+
+    <script>
+        let selectedService = { name: 'GP Consultation', price: 49 };
+        
+        function selectService(name, price, isSubscription = false) {
+            selectedService = { name, price, isSubscription };
+            openBookingModal();
+            const serviceSelect = document.getElementById('service');
+            if (serviceSelect) serviceSelect.value = `${name},${price}`;
+        }
+        
+        function openBookingModal() { document.getElementById('bookingModal').classList.remove('hidden'); document.getElementById('bookingModal').style.display = 'flex'; }
+        function closeBookingModal() { document.getElementById('bookingModal').classList.add('hidden'); document.getElementById('bookingModal').style.display = 'none'; }
+        
+        async function submitBooking(event) {
+            event.preventDefault();
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const serviceRaw = document.getElementById('service').value;
+            const [serviceName, servicePrice] = serviceRaw.split(',');
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const notes = document.getElementById('notes').value;
+            
+            const amount = parseFloat(servicePrice);
+            
+            showToast('Processing payment...', 'info');
+            
+            try {
+                // Simulate payment processing (in production, replace with actual Stripe)
+                // For demo, we'll show success
+                setTimeout(() => {
+                    closeBookingModal();
+                    showToast(`✅ Appointment confirmed! Check your email for details.`, 'success');
+                    document.getElementById('bookingForm').reset();
+                    
+                    // Simulate email (would be sent via backend)
+                    console.log('Appointment:', { name, email, phone, serviceName, date, time, notes });
+                }, 1500);
+                
+                // Actual Stripe implementation would be:
+                // const response = await fetch('/api/create-checkout-session', {
+                //     method: 'POST',
+                //     headers: { 'Content-Type': 'application/json' },
+                //     body: JSON.stringify({ name, email, serviceName, amount, date, time })
+                // });
+                // const session = await response.json();
+                // const stripe = Stripe('pk_live_your-key');
+                // await stripe.redirectToCheckout({ sessionId: session.id });
+                
+            } catch (error) {
+                showToast('Payment failed. Please try again.', 'error');
+            }
+        }
+        
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast glass-card px-5 py-3 rounded-xl`;
+            toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'} text-${type === 'success' ? 'green' : 'violet'}-400 mr-2"></i>${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+        
+        // Set min date to today
+        const dateInput = document.getElementById('date');
+        if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
+EOF
+
+# Step 4: Create API folder for serverless functions
+mkdir -p api
+
+# Step 5: Create vercel.json
+cat > vercel.json << 'EOF'
+{
+  "version": 2,
+  "name": "brand-rank-healthcare",
+  "alias": ["brand.ondemandcorporate.com"],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" }
+      ]
+    }
+  ]
+}
+EOF
+
+# Step 6: Deploy to Vercel
+vercel --prod --yes
